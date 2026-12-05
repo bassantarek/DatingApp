@@ -14,11 +14,11 @@
       <a href="">Messages</a>
     </nav>
     <div class="flex align-middle ml-auto gap-3">
-      @if(loggedIn()){
+      @if(accountService.currentUser(); as user) {
       <details class="dropdown dropdown-end ">
         <summary class="flex items-center text-white text-xl gap-3 cursor-pointer">
           <img src="/imgs/user.png" alt="user avatar" class="w-8 h-8 rounded-full" />
-          <span>Bob</span>
+          <span>{{ user.displayName }}</span>
         </summary>
         <ul class="menu dropdown-content bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
           <li><a>Edit Profile</a></li>
