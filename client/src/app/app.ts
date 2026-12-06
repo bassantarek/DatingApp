@@ -16,7 +16,7 @@ export class App implements OnInit {
   private accountService = inject(AccountService);
   private http = inject(HttpClient);
   protected readonly title = signal('Dating App');
-  protected readonly members = signal<any[]>([]);
+  protected readonly members = signal<User[]>([]);
 
   async ngOnInit() {
     this.members.set(await this.getMembers());
@@ -33,7 +33,7 @@ export class App implements OnInit {
 
   async getMembers() {
     try {
-      return lastValueFrom(this.http.get<any[]>('https://localhost:5001/api/members'));
+      return lastValueFrom(this.http.get<User[]>('https://localhost:5001/api/members'));
     } catch (error) {
       console.log(error);
       throw error;
