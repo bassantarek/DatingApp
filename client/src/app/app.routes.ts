@@ -8,9 +8,16 @@ import { authGuard } from '../core/guards/auth-guard';
 
 export const routes: Routes = [
   { path: '', component: Home },
-  { path: 'lists', component: Lists },
-  { path: 'messages', component: Messages, canActivate: [authGuard] },
-  { path: 'members', component: MemberList, canActivate: [authGuard] },
-  { path: 'members/:id', component: MemberDetailed, canActivate: [authGuard] },
+  {
+    path: '',
+    runGuardsAndResolvers: 'always',
+    canActivate: [authGuard],
+    children: [
+      { path: 'lists', component: Lists },
+      { path: 'messages', component: Messages },
+      { path: 'members', component: MemberList },
+      { path: 'members/:id', component: MemberDetailed },
+    ],
+  },
   { path: '**', component: Home },
 ];
