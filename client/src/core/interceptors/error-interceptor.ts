@@ -32,7 +32,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
             toast.error('Access forbidden');
             break;
           case 404:
-            toast.error('Not found.');
+            router.navigateByUrl('/not-found');
             break;
           case 500:
             toast.error('Internal server error.');
