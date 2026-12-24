@@ -8,7 +8,7 @@ namespace API.Interfaces
 
         Task<bool> SaveAllAsync();
         Task<IReadOnlyList<Member>> GetMembersAsync();
-        Task<Member?> GetMemberAsync(string id);
+        Task<Member?> GetMemberByIdAsync(string id);
         Task<IReadOnlyList<Photo>> GetPhotosForMemberAsync(string memberId);
     }
 }
