@@ -51,10 +51,14 @@ namespace API.Data
 
                 user.Member.Photos.Add(new Photo
                 {
-                    Url = member.ImageUrl
-                })
+                    Url = member.ImageUrl!,
+                    MemberId = member.Id
+                });
                 
+                context.Users.Add(user);
             }
+
+            await context.SaveChangesAsync();
         }
 
     }
