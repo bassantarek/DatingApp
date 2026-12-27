@@ -11,8 +11,9 @@ namespace API.Extentions
             return new UserDto
             {
                 Id = user.Id,
-                Email = user.Email,
                 DisplayName = user.DisplayName,
+                Email = user.Email,
+                ImageUrl = user.ImageUrl,
                 Token = tokenService.CreateToken(user)
             };
         }
