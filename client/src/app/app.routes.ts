@@ -8,6 +8,9 @@ import { authGuard } from '../core/guards/auth-guard';
 import { TestErrors } from '../features/test-errors/test-errors';
 import { NotFound } from '../shared/errors/not-found/not-found';
 import { ServerError } from '../shared/errors/server-error/server-error';
+import { MemberProfile } from '../features/members/member-profile/member-profile';
+import { MemberPhoto } from '../features/members/member-photo/member-photo';
+import { MemberMessages } from '../features/members/member-messages/member-messages';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -19,7 +22,16 @@ export const routes: Routes = [
       { path: 'lists', component: Lists },
       { path: 'messages', component: Messages },
       { path: 'members', component: MemberList },
-      { path: 'members/:id', component: MemberDetailed },
+      {
+        path: 'members/:id',
+        component: MemberDetailed,
+        children: [
+          { path: '', redirectTo: 'profile', pathMatch: 'full' },
+          { path: 'profile', component: MemberProfile, title: 'Profile' },
+          { path: 'photos', component: MemberPhoto, title: 'Photos' },
+          { path: 'messages', component: MemberMessages, title: 'Messages' },
+        ],
+      },
     ],
   },
   { path: 'errors', component: TestErrors },
